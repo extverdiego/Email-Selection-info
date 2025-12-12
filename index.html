@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Selection: Total Site y Verticales</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Encabezado Principal (Black Header) */
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	    width: 100%;
+	    max-width: 1000px;
+            margin: 30px auto 0;
+	    border-radius: 8px 8px 0 0;        
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius:0 0 8px 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Secciones */
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+        }
+
+        /* Estilos de Subtítulos (Simulando la imagen) */
+        .section-title {
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #eee;
+            font-weight: 700;
+        }
+
+        /* Color de Subtítulo 1: Rojo */
+        .info-general .section-title {
+            color: #ffc300; /* Rojo */
+            border-bottom-color: #ffc300;
+        }
+
+        /* Color de Subtítulo 2: Verde */
+        .indicadores-selection .section-title {
+            color: #ffc300; /* Verde */
+            border-bottom-color: #ffc300;
+        }
+
+        /* Color de Subtítulo 3: Azul */
+        .resumen-del-mes .section-title {
+            color: #ffc300; /* Azul */
+            border-bottom-color: #ffc300;
+        }
+
+        /* Color de Subtítulo 4: Naranja */
+        .drivers-site .section-title {
+            color: #ffc300; /* Naranja */
+            border-bottom-color: #ffc300;
+        }
+	.sub-heading {
+            font-size: 1.25em;
+            font-weight: 600;
+            color: #007bff; /* Azul para subtítulos internos */
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+/* Estilo de Subtítulo para la sección */
+    .status-table-section .section-title {
+        color: #5cb85c; /* Verde, similar a la imagen */
+        border-bottom-color: #5cb85c;
+    }
+    
+    /* Estilo de la tabla completa */
+    .status-comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 1em;
+    }
+
+    /* Estilo de celdas y encabezados */
+    .status-comparison-table th, .status-comparison-table td {
+        border: 1px solid #c0c0c0; /* Borde gris claro */
+        padding: 10px 15px;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    /* Estilo de la fila de encabezado (primera fila) */
+    .status-comparison-table th {
+        background-color: #f8f8f8; /* Fondo muy claro */
+        font-weight: bold;
+        color: #333;
+	text-align: center
+    }
+    
+    /* Columnas de datos (Objetivos y Status) */
+    .status-comparison-table td:nth-child(2),
+    .status-comparison-table td:nth-child(3) {
+        text-align: center; /* Centrar datos porcentuales */
+    }
+
+    /* Estilo para la primera columna (Indicadores) */
+    .status-comparison-table td:first-child {
+        font-weight: 500;
+        width: 40%;
+    }
+
+
+        .intro-text {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            border-radius: 4px;
+        }
+
+	.logo-icon {
+    	/* Define el tamaño del icono */
+    	    width: 40px; 
+    	    height: 40px;
+    	/* Importante para alinear el icono con el texto de la línea */
+    	    vertical-align: middle; 
+    	/* Espacio entre el nombre de la marca y el paréntesis */
+    	    margin-left: 3px; 
+            margin-right: 3px;
+}
+	
+	/* Estilo de Subtítulo para la nueva sección (usaremos azul) */
+    	.vertical-analysis .section-title {
+            color: #ffc300; /* Azul */
+            border-bottom-color: #ffc300;
+    	}
+	
+	/* Estilo de la tabla completa */
+    	.indicator-table {
+            width: 100%;
+            border-collapse: collapse; /* Para que los bordes se fusionen */
+            margin-top: 20px;
+            font-size: 0.9em;
+            table-layout: fixed; /* Ayuda a controlar mejor los anchos */
+    	}
+
+	/* Estilo de celdas y encabezados */
+    	.indicator-table th, .indicator-table td {
+            border: 1px solid #c0c0c0; /* Borde gris claro */
+            padding: 8px 5px;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal; /* Asegura que el contenido se ajuste */
+    	}
+
+	/* Estilo de la fila de encabezado (primera fila) */
+    	.indicator-table th {
+            background-color: #e9ecef; /* Fondo gris claro */
+            font-weight: bold;
+           color: #333;
+    	}
+
+	/* Fila de totales (última fila) */
+        .indicator-table tfoot td {
+            background-color: #dee2e6; /* Fondo gris ligeramente más oscuro */
+            font-weight: bold;
+            color: #000;
+    	}
+
+  	/* Resaltado de celdas en amarillo */
+        .highlight-yellow {
+            background-color: #fff9c4 !important; /* Amarillo claro */
+            font-weight: bold;
+        }
+
+	/* Alineación específica para la primera columna (Vertical) */
+        .indicator-table td:first-child {
+           text-align: left;
+           font-weight: 500;
+    	}
+/* Estilo para los logos pequeños en la primera línea (Apple, Samsung, Adidas) */
+    .logo-icon {
+        width: 20px;
+        height: 20px;
+        vertical-align: middle;
+        margin-left: 3px;
+        margin-right: 3px;
+    }
+
+    /* Estilos para la presentación de los 3 productos principales */
+    .product-gallery {
+        display: flex; /* Muestra las tarjetas en una fila */
+        justify-content: center; /* Centra toda la galería */
+        gap: 20px; /* Espacio entre las tarjetas */
+        margin: 20px 0;
+        flex-wrap: wrap; /* Asegura que se vean bien en pantallas pequeñas */
+    }
+
+    .product-card {
+        display: flex;
+        flex-direction: column; /* Coloca imagen, nombre y valor verticalmente */
+        align-items: center; /* Centra el contenido horizontalmente (imagen, texto) */
+        text-align: center;
+        width: 180px; /* Ancho de la tarjeta para mantenerlo compacto */
+        padding: 10px;
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+    }
+
+    .product-img {
+        max-width: 100px; /* Tamaño pequeño para la imagen */
+        height: auto;
+        margin-bottom: 8px;
+        border: 1px solid #ccc; /* Borde sutil para destacar la imagen */
+        border-radius: 4px;
+    }
+
+    .product-name {
+        font-size: 0.9em;
+        font-weight: 600;
+        height: 3em; /* Fija la altura para que las tarjetas se alineen, incluso si el texto varía */
+        margin-bottom: 5px;
+    }
+
+    .product-value {
+        font-weight: bold;
+        color: #dc3545; /* Rojo para destacar la pérdida */
+    }
+
+    /* Estilos para la tabla de detalles de TGMV Lost */
+    .table-container {
+        /* Permite que la tabla no sea más ancha que el contenedor principal */
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0 auto; /* Centra el contenedor de la tabla si es más estrecho que el padre */
+    }
+
+    .tgmv-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        margin-top: 10px;
+        font-size: 0.9em;
+    }
+
+    .tgmv-table th, .tgmv-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+
+    .tgmv-table th {
+        background-color: #f8f8f8;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .softlines-row {
+        background-color: #f7f7ff; /* Color de fondo ligero para diferenciar Softlines */
+    }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Resumen de Selection: Total Site y Verticales</h1>
+    </header>
+
+    <div class="container">
+
+        <p class="intro-text">
+            Hola a todos. Les comparto el resumen de los principales drivers de selection tanto a nivel site como por verticales.
+            <br><br>
+            El objetivo es dar una visión consolidada y rápida del estado actual de los principales indicadores de Selection a nivel site (MPE) y por vertical, para detectar focos estratégicos, brechas y oportunidades que permitan alcanzar los objetivos planteados para 2026.
+        </p>
+<div class="section status-table-section">
+    <h2 class="section-title">📊 Status y Objetivos (Total Site)</h2>
+
+    <table class="status-comparison-table">
+        <thead>
+            <tr>
+                <th>Indicadores</th>
+                <th>Objetivos 2026</th>
+                <th>Cierre Noviembre</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>BPC</td>
+                <td>86%</td>
+                <td>87% (Flat) y (+5pp YoY).</td>
+            </tr>
+            <tr>
+                <td>Coverage</td>
+                <td>40%</td>
+                <td>30% (+3pp vs LM) y (+4pp YoY).</td>
+            </tr>
+            <tr>
+                <td>Key Market Items</td>
+                <td>88%</td>
+                <td>72% (+1pp vs LM).</td>
+            </tr>
+            <tr>
+                <td>Assortment Top Brands</td>
+                <td>56%</td>
+                <td>46% (-7pp vs LM).</td>
+            </tr>
+            <tr>
+                <td>Outage</td>
+                <td>15%</td>
+                <td>15% (+2pp vs LM).</td>
+            </tr>
+            <tr>
+                <td>Flex</td>
+                <td>-</td>
+                <td>43% (Flat).</td>
+            </tr>
+            <tr>
+                <td>Universo Potencial</td>
+                <td>14%</td>
+                <td>11% (Flat).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+        
+        <div class="section resumen-del-mes">
+            <h2 class="section-title">📅 Resumen del Mes</h2>
+
+            <p class="sub-heading">Pricing:</p>
+            <ul>
+                <li>El BPC Total Site llegó a 87%, aumentando +5pp YoY y manteniéndose estable vs LM. Destaca el desempeño de Black Friday en la semana 48, donde el BPC alcanzó 89%.</li> 
+                <li>El Coverage Total Site incrementó a 30% +3pp vs LM y + 4pp YoY.</li>
+	    </ul>
+	    <p class="sub-heading">Assortment:</p>
+	    <ul>
+                <li>El indicador KMI se ubicó en 72%, que representa (+)1pp en relación al mes anterior. Tenemos un total de  5,738 KMI total site con un    incremento de +1600 YoY.</li>
+                <li>Las Top Brands representaron el 46%; sin embargo, persiste una sobreoferta en Meli en New Athletic, Levi’s, Puma y Bata debido a la duplicidad de tallas y modelos (Equipo de Selection Corp viene trabajando en solucionarlo).</li>
+                <li>Universo potencial: foco del Tier 1 se encuentran en las siguientes verticales por huntear: Fashion (124 marcas), CPG ( 75 marcas) y Construction (84 marcas).</li>
+		<li>Outage de 15% (+) 2pp vs LM, con las siguientes verticales sobre indexadas:  T&B (23%), Entreiment (17%), Fashion y Beauty con (17%).</li>
+		<li>Flex se ubicó en un 43% mostrando el mismo porcentaje vs LM, considerando como oportunidad a Entertainment con 23%, Fashion con 34% y Beauty con 35%.</li>
+		<li>Se tiene pendiente la inclusión de los nuevos Kams al sistema de Hound para su correcta asignación de items por huntear.</li>
+            </ul>
+        </div>
+<div class="section vertical-analysis">
+            <h2 class="section-title">📊 Resumen por Vertical Cierre Noviembre</h2>
+	    <table class="indicator-table">
+            	<thead>
+            	    <tr>
+                    	<th style="width: 20%;">Vertical</th>
+                    	<th>BPC</th>
+			<th>Coverage</th>
+                    	<th>KMI</th>
+			<th>Top Brands</th>
+			<th>Outage</th>
+                    	<th>Flex</th>
+                    	<th style="width: 25%;">Top 3 brands con mayor oportunidad</th>
+                    </tr>
+        	</thead>
+		<tbody>
+            	    <tr>
+                	<td>TECHNOLOGY</td>
+                	<td class="highlight-yellow">91%</td>
+			<td>40%</td>
+                	<td>82%</td>
+                	<td>80%</td>
+			<td>13%</td>
+                	<td>48%</td>
+                	<td>Acer, Lenovo Headphones, Canon</td>
+           	   </tr>
+                   <tr>
+                	<td>HOME ELECTRONICS</td>
+                	<td>82%</td>
+			<td>41%</td>
+                	<td>83%</td>
+                	<td class="highlight-yellow">61%</td>
+                	<td>11%</td>
+                	<td>41%</td>
+                	<td>Electrolux, Oster, Sole</td>
+                  </tr>
+                  <tr>
+                	<td>FASHION</td>
+                	<td>84%</td>
+                	<td>18%</td>
+                	<td class="highlight-yellow">63%</td>
+                	<td>88%</td>
+                	<td>17%</td>
+			<td>34%</td>
+                	<td>Nike, Adidas, Invicta</td>
+                  </tr>
+                  <tr>
+                	<td>BEAUTY</td>
+                	<td class="highlight-yellow">86%</td>
+                	<td>29%</td>
+                	<td>71%</td>
+                	<td>25%</td>
+                	<td>17%</td>
+			<td>35%</td>
+                	<td>Loreal, Maybeline, Banderas</td>
+                  </tr>
+                  <tr>
+                	<td>FURNISHING & HOUSEWARE</td>
+                	<td>79%</td>
+                	<td>31%</td>
+                	<td>76%</td>
+                	<td>30%</td>
+                	<td>10%</td>
+			<td>48%</td>
+                	<td>Tramontina, Oster, Forli</td>
+                  </tr>
+                  <tr>
+                	<td>CONSTRUCTION & INDUSTRY</td>
+                	<td>91%</td>
+                	<td>23%</td>
+                	<td>68%</td>
+                	<td>34%</td>
+                	<td>10%</td>
+			<td>40%</td>
+                	<td>Makita, Dewalt, Trupper</td>
+                  </tr>
+                  <tr>
+                	<td>SPORTS</td>
+                	<td class="highlight-yellow">77%</td>
+                	<td>17%</td>
+                	<td>65%</td>
+                	<td>20%</td>
+                	<td>9%</td>
+			<td>45%</td>
+                	<td>Shimano, Adidas, Mitsuwa</td>
+                  </tr>
+                  <tr>
+                	<td>CPG</td>
+                	<td>86%</td>
+                	<td>14%</td>
+                	<td>54%</td>
+                	<td>12%</td>
+                	<td>13%</td>
+			<td>45%</td>
+                	<td>3M, Groomers, Purina, Jhonsons</td>
+                  </tr>
+                  <tr>
+                	<td>VEHICLE PARTS & ACCESSORIES</td>
+                	<td>89%</td>
+                	<td>13%</td>
+                	<td>67%</td>
+			<td>46%</td>
+			<td>9%</td>
+                	<td class="highlight-yellow">34%</td>
+                	<td>-</td>
+                  </tr>
+                  <tr>
+                	<td>T & B</td>
+                	<td>84%</td>
+                	<td>5%</td>
+                	<td>77%</td>
+                	<td>39%</td>
+                	<td>23%</td>
+			<td>45%</td>
+                	<td>Dr Brown, Carestino, Bestway</td>
+                  </tr>
+                  <tr>
+                	<td>HEALTH</td>
+                	<td class="highlight-yellow">96%</td>
+                	<td>14%</td>
+                	<td>81%</td>
+                	<td>59%</td>
+                	<td>13%</td>
+			<td>47%</td>
+                	<td>Nutricost, Optimus Nutrition, Muscleshop</td>
+                  </tr>
+                  <tr>
+                	<td>ENTERTAINMENT</td>
+                	<td>91%</td>
+                	<td>7%</td>
+                	<td>62%</td>
+                	<td>-</td>
+                	<td>17%</td>
+			<td>23%</td>
+                	<td>-</td>
+                  </tr>
+                </tbody>
+		<tfoot>
+            	  <tr>
+                	<td>TOTAL SITE MPE</td>
+                	<td>88%</td>
+                	<td>30%</td>
+                	<td>71%</td>
+                	<td>41%</td>
+                	<td>14%</td>
+			<td>43%</td>
+                	<td></td>
+            	  </tr>
+        	</tfoot>
+    	    </table>
+	    <ul>
+                <li>Se resaltan los KPIs clave de cada vertical donde se necesita enfocar el esfuerzo principal.</li> 
+   	    </ul>
+
+        </div>
+        <div class="section drivers-site">
+            <h2 class="section-title">🔥Principales Drivers Para el Site</h2>
+
+            <p class="sub-heading">Highs</p>
+            <ul>
+		<li>Hardlines: Top 3 marcas que resaltaron en BPC con mayor cantidad de vips: Oster 
+		<img class="logo-icon" src="https://images.seeklogo.com/logo-png/29/2/oster-logo-png_seeklogo-292998.png" alt="Logo Oster">
+		(69%, +4 p.p. vs. LM), 
+		LG 
+		<img class="logo-icon" src="https://wallpapers.com/images/hd/l-g-electronics-logo-f9kmx4i2fv6k7yym.jpg" alt="Logo LG">
+		(67%, +6 p.p. vs. LM) y 
+		Huawei
+		<img class="logo-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSViX4iLL905TYcKFi1LBdOEeK_LLwNPdiOyw&s" alt="Logo Huawei"> 
+		(73%, +3 p.p. vs. LM).
+		</li>
+                <li>Softlines: Top 3 marcas que resaltaron en BPC con mayor cantidad de vips: Puma 
+		<img class="logo-icon" src="https://logoeps.com/wp-content/uploads/2013/04/puma-se-eps-vector-logo.png" alt="Logo Puma">
+		(77%, +4 p.p. vs. LM), 
+		Madesa
+		<img class="logo-icon" src="https://images.falabella.com/v3/assets/bltf4ed0b9a176c126e/blt3da7a721530206df/68c833b53a4789150e835c94/madesa-logo.png" alt="Logo Madesa">
+		(87%, +21 p.p. vs. LM) y 
+		Record
+		<img class="logo-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjZUFgDubYiRTgVg6xuTukalnl04KCpJqotYa8j2O5dwhQJK9ZpJh5fWqmqkSwBF6hSOqzdXLa" alt="Logo Record"> 
+		(58%, +17 p.p. vs. LM).
+		</li>
+		<li>Coverage: Resaltan Fashion con 18% ( +8pp vs LM) ,Construction con 23% ( +3pp vs LM) ,Sport con 17% (+13pp vs LM) y HE con 41% (+6pp vs LM).</li>
+            </ul>
+	    <p class="sub-heading">Lows</p>
+            <ul>
+    		<li>BPC Hardlines: Foco en recuperar BPC de las siguientes brands con mayores vips expensive:  Apple 
+		<img class="logo-icon" src="https://cdn-icons-png.freepik.com/512/0/747.png" alt="Logo Apple">
+		(BPC 88% -5pp vs LM), 
+		Samsung 
+		<img class="logo-icon" src="https://cdn-icons-png.flaticon.com/512/5969/5969254.png" alt="Logo Samsung">
+		(BPC 83% -3pp vs LM) y  
+		Sony 
+		<img class="logo-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXyLh5qy1KBD9hFOHlPDJvPA0pUM1fh4A7kQ&s" alt="Logo Sony">
+		(BPC 89% -4pp vs LM) 
+		</li> 
+		<li>BPC Softlines: Foco en recuperar BPC de las siguientes brands con mayores vips expensive:  Adidas 
+		<img class="logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Adidas_Logo.svg/1280px-Adidas_Logo.svg.png" alt="Logo Adidas">
+		(BPC 72% -5pp vs LM),   
+		Atletis 
+		<img class="logo-icon" src="https://atletis.pe/wp-content/uploads/tw-logo-atletis.webp" alt="Logo Atletis">
+		(BPC 63% -20pp vs LM) y 
+		Neutrogena 
+		<img class="logo-icon" src="https://1000marcas.net/wp-content/uploads/2021/05/Neutrogena-Logo.png" alt="Logo Neutrogena">
+		(BPC 50% -30pp vs LM).  
+		</li>
+                <li>Coverage: T&B presenta un BPC de (84%) con un coverage aún en crecimiento (5%). En la week 50 el foco estará en hacer match de principales top brands: Lego y Funko.</li>
+		<li>Vips Hardlines: Los top 3 items con mayores visit expensive son: Apple iPhone 16 (128 GB) - Negro, Apple iPhone 17 Pro Max (256 GB) - Azul profundo, Apple iPhone 16 (128 GB) - Rosa. 		Representan el 10% de items con visit expensive.</li>
+		<li>Vips Softlines: Los top 3 items con mayores visit expensive son: Zapatillas adidas Urbano Grand Court Td Unisex Blanco Gw9250, Silla Ergonómica De Oficina Cabecera Y Respaldo Regulables, Zapatillas Urbanas adidas Mujeres If4092 Urban Court. 		Representan el 10% de items con visit expensive.</li>
+
+          <li>
+             <p style="font-weight: bold; margin-bottom: 15px;">Hardline: Los top 3 productos con mayor impacto en pérdidas (mayor NMV lost) son:</p>
+             <div class="product-gallery">
+            	<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_801674-MLA95637521035_102025-F.webp" alt="Apple iPhone 17 Pro Max">
+                     <span class="product-name">Apple iPhone 17 Pro Max 256 Gb Azul Profundo</span>
+                     <span class="product-value">S/.233.571 (NMV lost)</span>
+                </div>    
+		<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_637635-MPE80694567487_112024-F-macbook-pro-14-chip-m4-pro-24-ram-512-ssd-teclado-ingles.webp" alt="Macbook Pro 16">
+                     <span class="product-name">Macbook Pro 16 M4 Pro 24Gb 512gb Silver</span>
+                     <span class="product-value">S/.231.322 (NMV lost)</span>
+            	</div>
+		<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_719615-MLA99437004668_112025-F.webp" alt="Samsung Galaxy S25 Ultra">
+                     <span class="product-name">Samsung Galaxy S25 Ultra 5g 512gb Blanco</span>
+                     <span class="product-value">S/.196.136 (NMV lost)</span>
+                </div>
+             </div>
+ 	  </li>
+	  <li>
+	     <p style="font-weight: bold; margin-bottom: 15px;">Softline: Los top 3 productos con mayor impacto en pérdidas (mayor NMV lost) son:</p>
+             <div class="product-gallery">
+            	<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_896558-MPE94796015738_102025-F-zapatillas-adidas-entrenamiento-duramo-hombre-azul-hp2383.webp" alt="Adidas Duramo">
+                     <span class="product-name">Zapatillas Adidas Duramo Hombre Azul Hp2383</span>
+                     <span class="product-value">S/.84.933 (NMV lost)</span>
+                </div>    
+		<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_824898-MLA99503718260_112025-F.webp" alt="Reloj Tissot">
+                     <span class="product-name">Tissot T120.410.22.051.00 Seastar 1000</span>
+                     <span class="product-value">S/.47.263 (NMV lost)</span>
+            	</div>
+		<div class="product-card">
+                     <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_2X_909233-MLU74088070555_012024-F.webp" alt="Cochecito Ultracompacto">
+                     <span class="product-name">Cochecito Ultracompacto Cybex Orfeo Negro</span>
+                     <span class="product-value">S/.41.692 (NMV lost)</span>
+                </div>
+             </div>
+	     <h4 style="text-align: center; margin-top: 30px;">Detalle NMV Lost por Item (Top 3 Hardlines y Top 3 Softlines)</h4>
+	     <div class="table-container">
+                <table class="tgmv-table">
+                    <thead>
+                      <tr>
+                          <th>Producto</th>
+                          <th>Tipo (Softlines/Hardlines)</th>
+                          <th>NMV Lost (S/.)</th>
+                          <th>% NMV Lost (Estimado)</th>
+                      </tr>
+                    </thead>
+		    <tbody>
+                      <tr>
+                          <td>Apple iPhone 17 Pro Max</td>
+                          <td>Hardlines (Tech)</td>
+                          <td>233.571</td>
+                          <td>1.26%</td>
+                      </tr>
+		      <tr>
+                          <td>Macbook Pro 16 M4 Pro</td>
+                          <td>Hardlines (Tech)</td>
+                          <td>231.322</td>
+                          <td>1.25%</td>
+                      </tr>
+                      <tr>
+                          <td>Samsung Galaxy S25 Ultra 5g</td>
+                          <td>Hardlines (Tech)</td>
+                          <td>196.136</td>
+                          <td>1.06%</td>
+                      </tr>
+                      <tr class="softlines-row">
+                          <td>Zapatillas Adidas Duramo Hombre Azul Hp2383</td>
+                          <td>Softlines</td>
+                          <td>84.933</td>
+                          <td>0.46%</td>
+                      </tr>
+                      <tr class="softlines-row">
+                          <td>Tissot T120.410.22.051.00 Seastar 1000</td>
+                          <td>Softlines</td>
+                          <td>47.263</td>
+                          <td>0.25%</td>
+                      </tr>
+                      <tr class="softlines-row">
+                          <td>Cochecito Ultracompacto Cybex Orfeo Negro</td>
+                          <td>Softlines</td>
+                          <td>41.692</td>
+                          <td>0.22%</td>
+                      </tr>
+                    </tbody>
+                </table>
+             </div>
+          </li>
+          </ul>
+          </ul>
+        </div>
+    </div>
+</body>
+</html>
